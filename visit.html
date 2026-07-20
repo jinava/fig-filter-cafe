@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit · Fig &amp; Filter</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="index.html">Fig &amp; Filter</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="visit.html" aria-current="page">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <h1>Visit</h1>
+    <img class="photo" src="images/storefront.jpg" alt="The Fig &amp; Filter corner shopfront with deep-green window frames and a pavement table">
+  </section>
+
+  <section class="address-card">
+    <p class="address-name">Fig &amp; Filter</p>
+    <p>8 Chalk Lane (corner of Weaver Street)</p>
+  </section>
+
+  <section>
+    <h2>Opening hours</h2>
+    <table class="hours-table">
+      <thead class="sr-only">
+        <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Monday</td><td>Closed</td></tr>
+        <tr><td>Tuesday – Friday</td><td>7:30am – 5:00pm</td></tr>
+        <tr><td>Saturday – Sunday</td><td>8:00am – 5:00pm</td></tr>
+      </tbody>
+    </table>
+    <p>Kitchen closes 3:30pm daily. Public holidays: check our door or email us.</p>
+  </section>
+
+  <section>
+    <h2>How to find us</h2>
+    <p>We're the corner shopfront with the deep-green window frames, halfway down Chalk Lane, with the fig tree visible through the side gate. If you can see the takeaway menu lettered on the glass, you're in the right place.</p>
+  </section>
+
+  <section>
+    <h2>Getting here</h2>
+    <ul>
+      <li><strong>On foot or bike:</strong> bike racks are directly outside; the courtyard has space for prams.</li>
+      <li><strong>By train:</strong> eight minutes' walk from Weaver Street station — exit toward the market, then second left.</li>
+      <li><strong>By bus:</strong> routes 14 and 62 stop at the top of Chalk Lane.</li>
+      <li><strong>By car:</strong> street parking on Weaver Street is free for the first hour; there's a paid car park behind the market, four minutes' walk.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <ul class="contact-list">
+      <li>Email: <a class="tap" href="mailto:hello@figandfilter.example">hello@figandfilter.example</a></li>
+      <li>Phone: <a class="tap" href="tel:+15550142286">(555) 014-2286</a></li>
+      <li>Catering enquiries: <a class="tap" href="mailto:catering@figandfilter.example">catering@figandfilter.example</a></li>
+    </ul>
+    <div class="cta-block">
+      <a class="btn btn-primary" href="mailto:hello@figandfilter.example">Email us</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <p>The courtyard is dog-friendly; inside is not (sorry — kitchen rules). Big tables can be reserved for groups of six or more by email.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-wordmark">Fig &amp; Filter</p>
+    <p>Roasted here. Baked here. Poured for you.</p>
+    <ul class="footer-meta">
+      <li>8 Chalk Lane (corner of Weaver Street)</li>
+      <li>Open Tuesday to Sunday, 7:30am – 5:00pm</li>
+      <li>Email: <a class="tap" href="mailto:hello@figandfilter.example">hello@figandfilter.example</a></li>
+      <li>Phone: <a class="tap" href="tel:+15550142286">(555) 014-2286</a></li>
+    </ul>
+    <a class="tap footer-cta" href="catering.html">Order catering</a>
+  </div>
+</footer>
+
+<script>
+  var navToggle = document.querySelector('.nav-toggle');
+  var siteNav = document.getElementById('site-nav');
+  navToggle.addEventListener('click', function () {
+    var open = siteNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+
+</body>
+</html>

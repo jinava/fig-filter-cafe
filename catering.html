@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catering · Fig &amp; Filter</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="index.html">Fig &amp; Filter</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="catering.html" aria-current="page">Catering</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="visit.html">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <h1>Catering</h1>
+    <p class="lead">We cater meetings, workshops, and office mornings within a 5km radius. Everything is made in our kitchen the same morning it's delivered. Order by 2:00pm the day before; for the Full Spread, give us two working days.</p>
+    <img class="photo" src="images/catering-spread.jpg" alt="A catering spread of filled croissants and canapés on serving stands">
+  </section>
+
+  <section>
+    <h2>Packages</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>The Coffee Run<span class="sr-only"> — </span><span class="pkg-price">$9 per person</span></h3>
+        <p class="pkg-tagline">For meetings that just need good coffee.</p>
+        <ul>
+          <li>A 2.5L flask of batch-brew filter per 8 people</li>
+          <li>Oat and dairy milk, cups, and sugar included</li>
+          <li>Add a flask of chai for $12</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>The Morning Tea<span class="sr-only"> — </span><span class="pkg-price">$16 per person</span></h3>
+        <p class="pkg-tagline">The one most offices reorder.</p>
+        <ul>
+          <li>Batch-brew filter as above</li>
+          <li>Two bakery items per person (croissants, scones, cookie of the day)</li>
+          <li>Seasonal fruit platter</li>
+          <li>Minimum 6 people</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>The Full Spread<span class="sr-only"> — </span><span class="pkg-price">$28 per person</span></h3>
+        <p class="pkg-tagline">For workshops, planning days, and celebrations.</p>
+        <ul>
+          <li>Everything in The Morning Tea</li>
+          <li>Sandwich platter (halloumi and roast vegetable, chicken schnitzel)</li>
+          <li>Fresh orange juice and house lemonade</li>
+          <li>Minimum 10 people, two working days' notice</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to order</h2>
+    <p>Email <strong>catering@figandfilter.example</strong> with your date, headcount, delivery address, and any dietary needs. We confirm within one working day. Delivery is free within 5km; we drop off, set up, and collect the kit the same afternoon.</p>
+    <div class="cta-block">
+      <a class="btn btn-primary" href="mailto:catering@figandfilter.example">Order catering</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-wordmark">Fig &amp; Filter</p>
+    <p>Roasted here. Baked here. Poured for you.</p>
+    <ul class="footer-meta">
+      <li>8 Chalk Lane (corner of Weaver Street)</li>
+      <li>Open Tuesday to Sunday, 7:30am – 5:00pm</li>
+      <li>Email: <a class="tap" href="mailto:hello@figandfilter.example">hello@figandfilter.example</a></li>
+      <li>Phone: <a class="tap" href="tel:+15550142286">(555) 014-2286</a></li>
+    </ul>
+    <a class="tap footer-cta" href="catering.html">Order catering</a>
+  </div>
+</footer>
+
+<script>
+  var navToggle = document.querySelector('.nav-toggle');
+  var siteNav = document.getElementById('site-nav');
+  navToggle.addEventListener('click', function () {
+    var open = siteNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+
+</body>
+</html>

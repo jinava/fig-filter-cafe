@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Fig & Filter — shared stylesheet
+   Tokens from DESIGN.md: deep fig purple, warm amber, warm off-white paper.
+   ========================================================================== */
+
+:root {
+  --fig: #4A2C4D;
+  --fig-deep: #331736;
+  --amber: #D9A441;
+  --paper: #FAF6F0;
+  --paper-dim: #f1ede7;
+  --ink: #221E1F;
+  --border: #dddad4;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --radius-sm: 0.25rem;
+  --radius-btn: 0.5rem;
+  --stack-sm: 12px;
+  --stack-md: 32px;
+  --stack-lg: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.photo { border-radius: 4px; }
+
+/* Layout ------------------------------------------------------------------ */
+
+.container {
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+section { margin-block: var(--stack-lg); }
+
+/* Typography --------------------------------------------------------------- */
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  margin: 0 0 var(--stack-sm);
+}
+
+h1 {
+  color: var(--fig);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  color: var(--fig);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p, li { font-size: 1.0625rem; }
+
+.lead { font-size: 1.125rem; }
+
+a {
+  color: var(--fig);
+  text-underline-offset: 3px;
+}
+
+/* Standalone text links: keep a 44px-tall tap target */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header & navigation ------------------------------------------------------- */
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: 64px;
+  gap: 8px;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--fig-deep);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.nav-toggle .bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--fig-deep);
+}
+
+.site-nav { display: none; width: 100%; }
+
+.site-nav.is-open { display: block; }
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 16px;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--fig-deep);
+  border-radius: var(--radius-sm);
+}
+
+.site-nav a:hover { background: var(--paper-dim); }
+
+.site-nav a[aria-current="page"] {
+  color: var(--fig);
+  box-shadow: inset 3px 0 0 var(--amber);
+  background: var(--paper-dim);
+}
+
+/* Buttons ------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: var(--radius-btn);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--fig);
+  color: var(--paper);
+}
+
+.btn-primary:hover { background: var(--fig-deep); }
+
+.btn-amber {
+  background: var(--amber);
+  color: var(--fig-deep);
+}
+
+.btn-amber:hover { background: #c9942f; }
+
+.cta-block { margin-block: var(--stack-md); }
+
+/* Cards & grids -------------------------------------------------------------- */
+
+.grid-2, .grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  padding: 24px;
+}
+
+.card .accent {
+  display: block;
+  width: 40px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--amber);
+  margin-bottom: 16px;
+}
+
+/* Home ------------------------------------------------------------------------ */
+
+.hero img {
+  width: 100%;
+  height: clamp(240px, 42vh, 420px);
+  object-fit: cover;
+}
+
+.hero-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 28px 24px;
+  margin: -72px 20px 0;
+  max-width: 640px;
+  text-align: center;
+}
+
+.hero-card h1 { font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; }
+
+.hero-card .tagline {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--fig-deep);
+  margin: 0 0 16px;
+}
+
+.hero-card .essentials { margin: 0 0 var(--stack-md); }
+
+.teaser {
+  align-items: center;
+}
+
+.teaser img { width: 100%; }
+
+/* Menu -------------------------------------------------------------------------- */
+
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.menu-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.menu-table .price {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 16px;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.menu-section h2 {
+  border-bottom: 2px solid var(--fig);
+  padding-bottom: 8px;
+}
+
+.footnote { color: var(--ink); }
+
+/* Catering ------------------------------------------------------------------------ */
+
+.pkg-price {
+  display: block;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--fig);
+  margin-top: 8px;
+}
+
+.pkg-tagline { font-style: italic; margin-top: 4px; }
+
+.card ul {
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+
+.card li { margin-bottom: 8px; }
+
+/* About ------------------------------------------------------------------------------ */
+
+.founder-card { padding: 0; overflow: hidden; }
+
+.founder-card .founder-body { padding: 20px 24px 24px; }
+
+.founder-card img { width: 100%; }
+
+.panel {
+  background: var(--fig);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  padding: 32px 24px;
+}
+
+.panel h2 { color: var(--paper); }
+
+.panel p { color: var(--paper); }
+
+/* Visit --------------------------------------------------------------------------------- */
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  max-width: 480px;
+}
+
+.hours-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hours-table td:last-child { text-align: right; }
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-list li { margin-bottom: 4px; }
+
+.address-card p { margin: 0; }
+
+.address-name {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--fig);
+}
+
+/* Footer ----------------------------------------------------------------------------------- */
+
+.site-footer {
+  background: var(--fig);
+  color: var(--paper);
+  margin-top: var(--stack-lg);
+  padding: 48px 0;
+}
+
+.footer-wordmark {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.site-footer p { margin: 0 0 16px; }
+
+.footer-meta {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.footer-meta li { margin-bottom: 4px; }
+
+.site-footer a {
+  color: var(--paper);
+}
+
+.footer-cta {
+  color: var(--amber) !important;
+  font-weight: 700;
+}
+
+/* Desktop ------------------------------------------------------------------------------------ */
+
+@media (min-width: 768px) {
+  .container { padding-inline: 40px; }
+
+  h1 { font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; }
+  h2 { font-size: 28px; }
+
+  p, li { font-size: 1.125rem; }
+
+  .nav-toggle { display: none; }
+
+  .site-nav { display: block; width: auto; }
+
+  .site-nav ul {
+    display: flex;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .site-nav a { padding: 0 16px; }
+
+  .site-nav a[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 var(--amber);
+    background: none;
+  }
+
+  .hero-card {
+    margin: -96px auto 0;
+    padding: 40px 48px;
+  }
+
+  .hero-card h1 { font-size: 48px; }
+
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .panel { padding: 48px; }
+}
